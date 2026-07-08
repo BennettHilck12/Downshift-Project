@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Home Goods — Product Discovery</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Home&nbsp;Goods</h1>
+    <div class="searchwrap">
+      <input
+        id="search"
+        type="text"
+        placeholder="Search products…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <span id="search-count" class="search-count"></span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="filters">
+      <div class="filter-group">
+        <h3>Category</h3>
+        <div id="category-chips" class="chips"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Sort</h3>
+        <select id="sort-select">
+          <option value="relevance">Relevance</option>
+          <option value="popular">Most popular</option>
+          <option value="rating">Top rated</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="checkbox-row">
+          <input type="checkbox" id="in-stock-only" />
+          In stock only
+        </label>
+      </div>
+
+      <div class="filter-group">
+        <button id="clear-filters" class="text-btn">Clear filters</button>
+      </div>
+    </aside>
+
+    <main>
+      <div id="banner" class="banner" hidden></div>
+      <div id="results" class="grid"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No matches for <strong id="empty-query"></strong>.</p>
+        <p class="muted">Try a shorter or more general term, or clear filters.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="vendor/fuse.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
